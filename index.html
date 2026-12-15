@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06162e">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>One Snowy Night</title>
+<meta property="og:title" content="One Snowy Night">
+<meta property="og:description" content="A little something for you.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://anthony-mccrovitz.github.io/one-snowy-night/art/night.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="art/star.svg">
+<link rel="preload" href="fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-step="intro">
+<div class="forest" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="music" aria-label="Play music" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+<path d="M9 17V6L20 3v12M9 9l11-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.3" transform="rotate(-15 6 18)"/><ellipse cx="17" cy="16" rx="3" ry="2.3" transform="rotate(-15 17 16)"/></g>
+<path class="mute" stroke="#0a2038" stroke-width="4.5" d="M3 3l18 18"/><path class="mute" d="M3 3l18 18"/></svg></button>
+<main>
+<header aria-live="polite" aria-atomic="true">
+<div class="eyebrow"><span id="place">For my love</span></div>
+<h1>One Snowy Night</h1>
+<div class="line" id="line">Come take a little walk with me.</div>
+</header>
+<div class="stage">
+<div class="globe">
+<div class="orb">
+<img id="land" src="art/walk.webp" fetchpriority="high" alt="A snowy path from a moonlit cottage over a bridge to a Christmas village">
+<button id="guide" aria-label="Say hello to the snowman"><img src="art/guide.webp" fetchpriority="high" alt=""></button>
+<button id="flower" hidden><img alt="" id="bloom"><i></i><i></i><i></i></button>
+<canvas id="flurry" aria-hidden="true"></canvas>
+<div class="glass"></div>
+<svg class="shine" viewBox="0 0 500 500" aria-hidden="true">
+<defs>
+<linearGradient id="light" x2="0.35" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".47" stop-color="#fffcde" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x2=".6" y2="1"><stop stop-color="#e6fcff"/><stop offset=".42" stop-color="#d0edff" stop-opacity=".4"/><stop offset=".65" stop-color="#fbecce" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+</defs>
+<circle cx="250" cy="250" r="248" fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path fill="url(#light)" d="M26 211 Q48 57 223 22 Q90 58 26 211M470 326Q501 219 444 129Q485 215 470 326"/>
+<g fill="#fff" opacity=".66"><ellipse cx="77" cy="123" rx="4.5" ry="20" transform="rotate(39 77 123)"/><ellipse cx="57" cy="155" rx="3" ry="8" transform="rotate(29 57 155)"/><ellipse cx="415" cy="90" rx="3" ry="14" transform="rotate(-45 415 90)"/></g>
+</svg>
+</div>
+<svg class="base" viewBox="0 0 500 120" aria-hidden="true">
+<defs>
+<linearGradient id="brass"><stop stop-color="#583219"/><stop offset=".055" stop-color="#d6994f"/><stop offset=".155" stop-color="#ffedaa"/><stop offset=".26" stop-color="#ad652c"/><stop offset=".51" stop-color="#f6c776"/><stop offset=".7" stop-color="#ffe6a4"/><stop offset=".89" stop-color="#ac5927"/><stop offset=".97" stop-color="#e8ae5b"/><stop offset="1" stop-color="#522411"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#1c0d10"/><stop offset=".12" stop-color="#5d2417"/><stop offset=".24" stop-color="#853b21"/><stop offset=".46" stop-color="#512018"/><stop offset=".68" stop-color="#672916"/><stop offset=".88" stop-color="#411916"/><stop offset="1" stop-color="#1f0f13"/></linearGradient>
+<linearGradient id="shadow" x2="0" y2="1"><stop stop-color="#140706"/><stop offset=".42" stop-color="#3f1405" stop-opacity="0"/><stop offset=".77" stop-color="#521701" stop-opacity="0"/><stop offset="1" stop-color="#180a0b"/></linearGradient>
+<path id="plinth" d="M69 21Q75 49 54 69C31 103 465 103 446 69Q425 47 431 21Z"/>
+<path id="lip" d="M61 13C61 39 439 39 439 13V24C439 55 61 55 61 24Z"/>
+<path id="foot" d="M46 73C46 101 454 101 454 73V87C454 119 46 119 46 87Z"/>
+<g id="vine" fill="url(#brass)"><path d="M227 62q-47 -9 -98 -6q45 -6 98 6M202 59q-16 -1 -24 -12q16 1 24 12M184 57q-19 11 -28 5q12 -6 28 -5M158 55q-13 -1 -21 -9q13 0 21 9M148 56q-10 9 -20 5q6 -5 20 -5M112 44q1 9 8 10q-7 0 -8 10q-1 -10 -8 -10q7 -1 8 -10"/><circle cx="209" cy="65" r="2.3"/><circle cx="168" cy="49" r="2"/><circle cx="94" cy="52" r="1.7"/></g>
+</defs>
+<ellipse cx="250" cy="85" rx="204" ry="27" fill="#29151a"/>
+<ellipse cx="250" cy="73" rx="204" ry="23" fill="url(#brass)"/>
+<use href="#foot" fill="url(#wood)"/><use href="#foot" fill="url(#shadow)"/>
+<use href="#plinth" fill="url(#wood)"/><use href="#plinth" fill="url(#shadow)"/>
+<path d="M57 63C49 91 451 91 443 63" stroke="url(#brass)" fill="none" stroke-width="2.5"/>
+<ellipse cx="250" cy="14" rx="189" ry="16" fill="url(#brass)"/>
+<ellipse cx="250" cy="11" rx="177" ry="12" fill="#513022"/>
+<ellipse cx="250" cy="9" rx="170" ry="12" fill="#bacbe1"/>
+<use href="#lip" fill="url(#wood)"/><use href="#lip" fill="url(#shadow)"/>
+<use href="#lip" fill="none" stroke="url(#brass)" stroke-width="2"/>
+<g id="inlay"><use href="#vine"/><use href="#vine" transform="translate(500 0) scale(-1 1)"/>
+<path fill="url(#brass)" d="M250 72C211 48 246 44 250 55C254 44 289 48 250 72"/></g>
+</svg>
+<div id="collection" aria-hidden="true"><span></span><span></span><span></span></div>
+</div>
+<div class="present" hidden>
+<img src="art/gift.webp" id="paper" alt="A bouquet of red roses, white anemones and pink ranunculus with fir and winter berries in gold-edged paper">
+<button id="ribbon" aria-label="Pull the ribbon to read the note"><img alt="" src="art/bow.webp"></button>
+</div>
+</div>
+<footer>
+<button class="cta" id="action"><span>Step inside</span><svg width="25" height="16" viewBox="0 0 25 16" aria-hidden="true"><path d="M1 8h22m-7 -6q2 4 7 6q-5 2 -7 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="again" hidden>Walk again</button>
+</footer>
+</main>
+<dialog aria-labelledby="dear">
+<article>
+<button id="close" aria-label="Close letter">×</button>
+<div class="heart" aria-hidden="true">♥</div>
+<h2 id="dear">My love,</h2>
+<p>I wish I could reach through this screen and hand you these flowers. Mostly because I’d get to see your face when you got them.</p>
+<p>Until then, here’s a little corner of winter where the flowers never wilt and I’m always waiting to walk you home.</p>
+<p>I love you. Merry Christmas.</p>
+<div class="signed">Always yours</div>
+</article>
+<button class="cta" id="back">Keep the flowers</button>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
