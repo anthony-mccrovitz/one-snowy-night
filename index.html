@@ -3,44 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#283365">
+<meta name="theme-color" content="#93dcf8">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>One Snowy Night</title>
-<meta property="og:title" content="One Snowy Night">
-<meta property="og:description" content="A little winter adventure for you.">
+<title>Ski Pals</title>
+<meta name="description" content="A tiny Christmas adventure on the slopes.">
+<meta property="og:title" content="Ski Pals">
+<meta property="og:description" content="A tiny Christmas adventure on the slopes.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://anthony-mccrovitz.github.io/one-snowy-night/winter.jpg?v=4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fb4260' d='M1 3h5v2h4V3h5v6h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="game.css?v=4">
+<meta property="og:image" content="https://anthony-mccrovitz.github.io/one-snowy-night/ski.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fb4260' d='M1 3h5v2h4V3h5v6h-2v2h-2v2H9v2H7v-2H5V9H1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="game.css?v=5">
 </head>
 <body>
-<canvas id="world" aria-label="A 3D Christmas village. Move with arrow keys, WASD, a tap or a drag. Jump with Space."></canvas>
-<div id="load">Making snow…</div>
+<canvas id="world" aria-label="Ski Pals. Ski to three friends. Tap or drag to steer, or use the arrow keys. Space to jump."></canvas>
+<div id="load">Growing flowers…</div>
 <div id="hud" hidden>
-<div id="score" class="panel" role="status"><span id="buds"></span><span id="count">0 / 5</span></div>
-<div id="say" class="panel">This way, Olivia!</div>
-<div id="hint" class="panel"></div>
-<div id="stick" aria-hidden="true"><i></i></div>
-<button id="arrow" hidden aria-label="Walk to the nearest flower"><svg viewBox="0 0 20 20"><path d="M3 3L18 10L3 17L6 10Z" fill="#7d263e"/></svg></button>
-<button id="jump" aria-label="Jump"><svg viewBox="0 0 30 30"><path d="M5 15L15 5l10 10m-10-9v16M7 26h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="buds" role="status" aria-label="0 of 3 flowers"></div>
+<div id="hint">Tap to ski!</div>
+<div id="stick" hidden><i></i></div>
 </div>
 <button id="music" aria-pressed="false" aria-label="Play music">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-<path d="M9 17V6L20 3v12M9 9l11-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.3"/><ellipse cx="17" cy="16" rx="3" ry="2.3"/></g><path class="mute" stroke="#242952" stroke-width="5" d="M3 3l18 18"/><path class="mute" d="M3 3l18 18"/></svg>
+<path d="M9 17V6L20 3v12M9 9l11-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.3"/><ellipse cx="17" cy="16" rx="3" ry="2.3"/></g><path class="mute" stroke="#fff9ed" stroke-width="5" d="M3 3l18 18"/><path class="mute" d="M3 3l18 18"/></svg>
 </button>
-<div id="toast" role="status" hidden></div>
 <section id="won" hidden>
-<h1>For Olivia</h1>
-<div id="actions"><button id="untie">Untie the bow</button>
-<button id="again" hidden>Play again</button></div></section>
-<dialog>
-<h2>My dear Olivia,</h2>
-<p>I wish I could reach through this screen and hand you these flowers. Mostly because I’d get to see your face when you got them.</p>
-<p>Of all the places we could go, my favorite is still right next to you.</p>
-<p>Merry Christmas. I love you.</p>
-<button id="keep">Keep the flowers ♥</button>
-</dialog>
-<script src="music.js"></script>
-<script type="module" src="game.js?v=4"></script>
+<h1>For Olivia<span>♥</span></h1>
+<button id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18"/></svg>Play again</button>
+</section>
+<script src="music.js?v=5"></script>
+<script type="module" src="game.js?v=5"></script>
 </body>
 </html>

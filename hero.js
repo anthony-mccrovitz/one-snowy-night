@@ -36,9 +36,9 @@ function eyes(box,head,width,y,z){
   }
 }
 
-export function hero(T,box){
+export function hero(T,box,batch=()=>{}){
   const root=new T.Group(), body=joint(T,root), head=joint(T,body,0,1.253,.018);
-  const legs=[], arms=[];
+  const skis=joint(T,root), arms=[], poles=[];
   // Flared coat, wool collar, toggles, embroidered pockets.
   box(body,0,.724,0,.575,.5,.433,teal);
   box(body,0,.531,0,.65,.173,.49,deep);
@@ -47,8 +47,30 @@ export function hero(T,box){
   for(let i=0;i<2;i++) box(body,0,.68+.137*i,.247,.06,.055,.04,gold);
   for(const s of [-1,1]){
     box(body,s*.196,.636,.236,.133,.071,.046,mint);
-    const leg=joint(T,root,s*.157,.48,0);
-    legs.push(leg);
+    const leg=joint(T,skis,s*.194,.575,0);
+    // Laminated sidewalls, bright topsheets, inset chevrons and raised tips.
+    const ski=joint(T,skis,s*.194,0,0);
+    box(ski,0,.029,.02,.228,.057,1.924,0x203364);
+    box(ski,0,.068,.02,.224,.039,1.92,0xff214b);
+    for(const z of [-.84,-.76,.618,.708]){
+      box(ski,0,.089,z,.224,.01,.046,z===-.76||z===.618?gold:milk);
+    }
+    for(const z of [-.365,.465])box(ski,0,.09,z,.061,.011,.192,0xffaf27);
+    box(ski,0,.121,-.135,.22,.095,.085,0x334067);
+    box(ski,0,.119,.237,.22,.088,.091,0x334067);
+    const tip=joint(T,ski,0,.043,.964);
+    tip.rotation.x=-.53;
+    box(tip,0,0,.107,.222,.071,.229,0xff214b);
+    box(tip,0,0,.238,.159,.068,.062,0xff214b);
+    box(tip,0,.039,.146,.175,.013,.058,milk);
+    const pole=joint(T,root);
+    poles.push(pole);
+    box(pole,0,.011,0,.064,.268,.064,0x203364);
+    box(pole,0,.153,0,.082,.045,.082,gold);
+    box(pole,0,-.588,0,.042,.944,.042,0x22335a);
+    box(pole,0,-.47,0,.046,.249,.046,0x27edfa);
+    box(pole,0,-.945,0,.166,.042,.166,0xfa1847);
+    box(pole,0,-1.051,0,.039,.098,.039,0x46648a);
     box(leg,0,-.155,0,.196,.31,.202,0x253052);
     box(leg,0,-.326,.019,.221,.183,.253,cocoa);
     box(leg,0,-.272,.02,.237,.067,.27,milk);
@@ -125,24 +147,26 @@ export function hero(T,box){
   box(head,0,.014,.411,.076,.032,.046,frame);
   box(head,0,-.208,.337,.106,.029,.026,0xaa3549);
   cap(box,head,.353,1.136);
-  let phase=0,last;
+  for(const part of [head,tail,...arms,...poles,body,skis])batch(part);
   function tick(t,speed=0){
-    const f=Math.max(0,Math.min(1,speed));
-    const dt=last===undefined?0:Math.max(0,Math.min(.08,t-last));
-    last=t;
-    phase+=dt*(6.5+6.8*f);
-    const swing=Math.sin(phase)*f, idle=Math.sin(t*2.6);
-    body.position.y=.014*idle*(1-f)+.055*Math.abs(swing);
-    body.rotation.z=.04*swing;
-    head.rotation.x=-.164+.02*idle+.03*f;
-    head.rotation.y=.075*Math.sin(t*1.44)*(1-f);
-    tail.rotation.x=-.56+.69*f+.122*Math.sin(t*5+phase);
-    tail.rotation.y=.34+.25*Math.sin(t*3+phase*.5);
+    const v=Math.min(1,Math.max(0,speed)), sway=Math.sin(t*3.1);
+    body.position.y=.095+.009*Math.sin(t*2.5)-v*(.041+.024*Math.sin(t*6.2));
+    body.position.x=.033*v*sway;
+    body.rotation.x=.085*v;
+    body.rotation.z=.018*v*sway;
+    head.rotation.x=-.182+.015*sway-.046*v;
+    head.rotation.y=.07*Math.sin(t*1.57);
+    tail.rotation.x=-.54+.66*v+.107*Math.sin(t*7);
+    tail.rotation.y=.43+.22*Math.sin(t*4);
     for(let i=0;i<2;i++){
-      const side=i?1:-1;
-      legs[i].rotation.x=side*.64*swing;
-      legs[i].position.y=.48+.039*Math.max(0,side*swing);
-      arms[i].rotation.x=-side*.68*swing-.072+.058*idle;
+      const side=i?1:-1,arm=arms[i],pole=poles[i];
+      arm.rotation.z=side*(.57+.14*v+.057*sway);
+      arm.rotation.x=-.45+.27*v+.26*v*Math.sin(t*4.8+side*.88);
+      // Track each mitten, trailing the basket just above the snow.
+      pole.position.set(side*.04,-.376,.042).applyEuler(arm.rotation)
+        .add(arm.position).applyEuler(body.rotation).add(body.position);
+      pole.rotation.z=side*.245;
+      pole.rotation.x=Math.acos(Math.min(1,(pole.position.y-.012)/(1.10*Math.cos(.245))));
     }
   }
   tick(0);
@@ -190,4 +214,140 @@ export function snowman(T,box){
   for(let k=-2;k<=2;k++)box(head,.077*k,-.208+.014*k*k,.502,.047,.044,.03,coal);
   cap(box,head,.336,1.233);
   return root;
+}
+
+// All coordinates are local to a joint. Batch rigid geometry individually so
+// the ears, feet, tail, wings and eyelids can move without rebuilding meshes.
+export function animal(T,box,index,batch=()=>{}){
+  const rabbit=index===0, penguin=index===1, bear=index===2;
+  const coat=[0xfffefa,0x172343,0xe7f5ff][index],
+        belly=0xfffdf9, pink=0xff91a3, orange=0xff8019;
+  const root=new T.Group(), hop=joint(T,root), torso=joint(T,hop,0,.344,0);
+  box(torso,0,0,0,.631,.468,.664,coat);
+  box(torso,0,.019,0,.727,.333,.553,coat);
+  box(torso,0,-.046,.291,.49,.306,.121,belly);
+  // The three friends each wear a different striped scarf.
+  const scarf=[0xf03964,0xef3542,0x049eae][index];
+  box(torso,0,.089,.073,.794,.14,.713,scarf);
+  box(torso,0,.062,.073,.796,.024,.716,penguin?gold:milk);
+  const fringe=joint(T,torso,-.14,.086,.443);
+  fringe.rotation.z=-.29;
+  box(fringe,0,-.124,0,.137,.264,.069,scarf);
+  for(const y of [-.218,-.165])box(fringe,0,y,0,.139,.024,.073,penguin?gold:milk);
+  batch(torso);
+  const head=joint(T,torso,0,.431,.127);
+  box(head,0,0,0,.822,.627,.703,coat);
+  box(head,0,.007,0,.699,.719,.604,coat);
+  box(head,0,-.033,0,.908,.432,.571,coat);
+  box(head,0,-.105,.326,.851,.226,.095,coat);
+  for(const s of [-1,1]){
+    box(head,s*.311,-.095,.399,.115,.056,.019,pink);
+    if(penguin){
+      box(head,s*.18,.009,.363,.338,.338,.049,belly);
+      box(head,s*.18,.178,.363,.231,.082,.044,belly);
+    }
+  }
+  if(penguin){
+    box(head,0,-.155,.37,.71,.191,.046,belly);
+    box(head,0,-.11,.452,.191,.087,.184,orange);
+    box(head,0,-.158,.445,.128,.053,.138,0xf65f14);
+    box(head,0,-.084,.492,.107,.052,.133,0xffb328);
+    cap(box,head,.327,.969);
+  }else{
+    for(const s of [-1,1]){
+      box(head,s*.067,-.147,.398,.146,.125,.09,rabbit?0xffffff:belly);
+      box(head,s*.038,-.176,.449,.074,.021,.024,coal);
+      box(head,s*.076,-.156,.449,.023,.037,.024,coal);
+    }
+    box(head,0,-.119,.454,bear?.131:.09,bear?.072:.053,.049,bear?coal:0xff7289);
+    box(head,0,-.144,.454,.046,.036,.037,bear?coal:0xff7289);
+    if(bear)box(head,-.025,-.109,.48,.036,.024,.008,0x938999);
+  }
+  batch(head);
+  const eyes=joint(T,head,0,.013,.396);
+  for(const s of [-1,1]){
+    const x=s*.211;
+    box(eyes,x,0,0,.129,.16,.042,coal);
+    box(eyes,x,0,0,.095,.191,.041,coal);
+    box(eyes,x,-.058,.024,.091,.04,.011,bear?0x279f86:0x934b44);
+    box(eyes,x-.021,.036,.027,.053,.053,.014,0xffffff,true);
+    box(eyes,x+.03,-.02,.027,.021,.021,.014,0xffffff,true);
+  }
+  batch(eyes);
+  const ears=[],arms=[],feet=[];
+  for(const s of [-1,1]){
+    if(!penguin){
+      const ear=joint(T,head,s*(rabbit?.201:.348),rabbit?.268:.309,rabbit?-.034:.096);
+      ears.push(ear);
+      if(rabbit){
+        box(ear,0,.265,0,.216,.533,.18,coat);
+        box(ear,0,.519,0,.142,.114,.155,coat);
+        box(ear,0,.292,.091,.11,.362,.035,pink);
+        box(ear,0,.486,.091,.074,.054,.029,pink);
+      }else{
+        box(ear,0,.063,.01,.263,.19,.18,coat);
+        box(ear,0,.063,.01,.19,.263,.18,coat);
+        box(ear,0,.063,.105,.151,.108,.023,0xb0c6e2);
+        box(ear,0,.063,.105,.108,.151,.023,0xb0c6e2);
+      }
+      batch(ear);
+    }
+    const arm=joint(T,torso,s*(penguin?.314:.283),.095,penguin?-.014:.212);
+    arms.push(arm);
+    if(penguin){
+      box(arm,s*.071,-.095,0,.151,.275,.42,coat);
+      box(arm,s*.073,-.039,-.218,.129,.167,.143,coat);
+      box(arm,s*.142,-.135,-.037,.032,.109,.288,0x36497a);
+    }else{
+      box(arm,0,-.099,.045,.147,.209,.177,coat);
+      box(arm,0,-.19,.109,.164,.148,.158,bear?belly:coat);
+    }
+    batch(arm);
+    const foot=joint(T,hop,s*.186,.09,.069);
+    feet.push(foot);
+    if(penguin){
+      box(foot,0,.04,0,.117,.129,.113,orange);
+      box(foot,0,-.042,.086,.226,.094,.324,orange);
+      box(foot,0,-.043,.239,.258,.08,.099,orange);
+    }else{
+      box(foot,0,.004,.035,.233,.18,.316,bear?belly:coat);
+      box(foot,0,-.003,.169,.214,.143,.126,bear?belly:coat);
+      if(rabbit)box(foot,0,-.013,.232,.103,.071,.016,0xffc2ca);
+    }
+    batch(foot);
+  }
+  const tail=joint(T,torso,0,.02,-.293);
+  box(tail,0,.045,-.091,.242,.229,.237,coat);
+  box(tail,0,.113,-.167,.179,.152,.18,penguin?coat:0xffffff);
+  batch(tail);
+  const sin=Math.sin;
+  function tick(t,speed=0){
+    const v=Math.min(1,Math.max(0,speed)), time=t+index*1.67;
+    const cycle=time*(penguin?12:bear?9:8), step=sin(cycle), sway=sin(time*3.86);
+    const leap=Math.max(0,sin(time*4.37))**2;
+    const rise=rabbit?leap*(.078+.21*v):Math.abs(step)*.058*v;
+    hop.position.y=rise;
+    torso.position.y=.344+.016*sway;
+    torso.rotation.z=penguin?.08*sway+.156*step*v:.04*sway+.055*step*v;
+    head.rotation.x=-.25+.046*sin(time*3.24)-rise*.28;
+    head.rotation.y=.13*sin(time*2.45);
+    head.rotation.z=(bear?.147:.077)*sin(time*2.79);
+    eyes.scale.y=1-.95*Math.max(0,Math.cos(time*2.22))**128;
+    tail.rotation.z=(bear?.88:.3)*sin(time*(bear?4.8:8));
+    tail.rotation.x=.16*sin(time*5.3);
+    for(let i=0;i<2;i++){
+      const s=i?1:-1;
+      if(!penguin){
+        ears[i].rotation.z=-s*(rabbit?.234+.112*sin(time*4+s)+rise:.134+.066*sin(time*5+s));
+        ears[i].rotation.x=rabbit?-.09+.19*sin(time*4+s*.54):.09*sin(time*6+s);
+      }
+      arms[i].rotation.z=s*(penguin?.38+.29*sin(time*7.6)+.63*v:-.24+.135*sway);
+      arms[i].rotation.x=penguin?-.17:-.22-.19*sway+.37*s*step*v;
+      feet[i].position.y=.09+(rabbit?0:Math.max(0,s*step)*v*.094);
+      feet[i].position.z=.069+(rabbit?rise*.43:s*step*v*.111);
+      feet[i].rotation.x=rabbit?-rise*.93:0;
+    }
+  }
+  tick(0);
+  return {root,tick};
 }

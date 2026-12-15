@@ -43,7 +43,7 @@
       if (i % 3 === 0) bell(bar[i / 3], next, .05, 2.8);
       if (bar[i + 2]) bell(bar[i + 2], next, i ? .065 : .08, 2.2);
       beat = (beat + 1) % (6 * score.length);
-      next += .39;
+      next += .305;
     }
   }
 
