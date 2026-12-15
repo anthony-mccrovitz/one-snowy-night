@@ -103,3 +103,18 @@ dialog button:focus-visible{outline-color:#b57631}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 html,body,main{overflow-x:clip}
+main{width:100%}
+#close{border-radius:50%}
+@media(min-height:541px), (orientation:portrait){
+ [data-step=gift] main{padding-bottom:max(62px,env(safe-area-inset-bottom));gap:min(2.5svh,25px)}
+ [data-step=gift] .stage{width:min(98vw,53svh,665px);height:min(104vw,56svh,702px)}
+}
+@media(max-height:650px) and (orientation:portrait){
+ [data-step=gift] .stage{width:min(96vw,49svh);height:min(102vw,52svh)}
+ [data-step=gift] .line{font-size:14px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ [data-step=gift] footer{padding-bottom:42px}
+}
+#dear{outline:0}
+@media(max-height:540px) and (orientation:landscape){main,[data-step=gift] main{padding-block:10px}}
