@@ -9,16 +9,16 @@
 <meta property="og:title" content="One Snowy Night">
 <meta property="og:description" content="A little winter adventure for you.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://anthony-mccrovitz.github.io/one-snowy-night/winter.jpg">
+<meta property="og:image" content="https://anthony-mccrovitz.github.io/one-snowy-night/winter.jpg?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fb4260' d='M1 3h5v2h4V3h5v6h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="game.css?v=4">
 </head>
 <body>
 <canvas id="world" aria-label="A 3D Christmas village. Move with arrow keys, WASD, a tap or a drag. Jump with Space."></canvas>
 <div id="load">Making snow…</div>
 <div id="hud" hidden>
 <div id="score" class="panel" role="status"><span id="buds"></span><span id="count">0 / 5</span></div>
-<div id="say" class="panel">Follow my footprints!</div>
+<div id="say" class="panel">This way, Olivia!</div>
 <div id="hint" class="panel"></div>
 <div id="stick" aria-hidden="true"><i></i></div>
 <button id="arrow" hidden aria-label="Walk to the nearest flower"><svg viewBox="0 0 20 20"><path d="M3 3L18 10L3 17L6 10Z" fill="#7d263e"/></svg></button>
@@ -30,17 +30,17 @@
 </button>
 <div id="toast" role="status" hidden></div>
 <section id="won" hidden>
-<h1>For my love</h1>
+<h1>For Olivia</h1>
 <div id="actions"><button id="untie">Untie the bow</button>
 <button id="again" hidden>Play again</button></div></section>
 <dialog>
-<h2>My love,</h2>
+<h2>My dear Olivia,</h2>
 <p>I wish I could reach through this screen and hand you these flowers. Mostly because I’d get to see your face when you got them.</p>
 <p>Of all the places we could go, my favorite is still right next to you.</p>
 <p>Merry Christmas. I love you.</p>
 <button id="keep">Keep the flowers ♥</button>
 </dialog>
 <script src="music.js"></script>
-<script type="module" src="game.js"></script>
+<script type="module" src="game.js?v=4"></script>
 </body>
 </html>

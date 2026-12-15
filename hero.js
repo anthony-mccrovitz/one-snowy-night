@@ -2,7 +2,7 @@
 // so any rigid group of boxes can be merged without losing its animation.
 const red=0xe62d3e, wine=0xa71937, rose=0xff5360, milk=0xfff6d8,
   teal=0x079595, deep=0x086269, mint=0x52cec0, gold=0xffbe47,
-  cocoa=0x572d2c, hair=0x49252a, coal=0x241927;
+  cocoa=0x572d2c, hair=0xffd457, coal=0x241927;
 
 function joint(T,parent,x=0,y=0,z=0){
   const part=new T.Group();
@@ -77,19 +77,54 @@ export function hero(T,box){
   box(tail,0,0,-.24,.171,.078,.5,red);
   box(tail,0,0,-.415,.172,.08,.064,milk);
   box(tail,0,-.023,-.531,.163,.084,.089,wine);
-  // The face tilts up toward the overhead camera.
-  box(head,0,.013,0,.698,.489,.617,0xffc79b);
-  box(head,0,.053,-.166,.769,.515,.396,hair);
-  box(head,0,.177,.308,.692,.082,.04,cocoa);
-  box(head,-.157,.131,.31,.163,.084,.053,cocoa);
-  for(const s of [-1,1]){
-    box(head,s*.344,.055,.128,.092,.339,.368,hair);
-    box(head,s*.363,-.112,-.082,.128,.26,.29,cocoa);
-    box(head,s*.368,-.091,.194,.1,.13,.13,0xffb68e);
+  // Olivia's beanie frames side-swept bangs, two plaits and little red bows.
+  const honey=0xd9922a, strand=0xffed91, frame=0x301c35;
+  head.position.y=1.34;
+  head.scale.setScalar(1.14);
+  box(head,0,0,0,.774,.588,.644,0xffc99d);
+  box(head,0,.02,-.204,.92,.62,.422,honey);
+  for(let i=-3;i<=3;i++){
+    box(head,i*.12,-.017,-.395,.122,.627-Math.abs(i)*.036,.072,i%2?hair:0xf8bf3e);
   }
-  eyes(box,head,.157,-.019,.312);
-  box(head,0,-.117,.315,.083,.029,.018,0x993b3b);
-  cap(box,head,.271,1);
+  box(head,0,.256,.319,.84,.133,.066,hair);
+  for(let i=0;i<5;i++){
+    box(head,-.363+.096*i,.148+.026*i,.344,.101,.147,.073,i%2?strand:hair);
+  }
+  for(const s of [-1,1]){
+    box(head,s*.404,.026,.09,.121,.566,.46,hair);
+    box(head,s*.418,.148,.321,.102,.275,.107,strand);
+    box(head,s*.438,-.116,.181,.091,.274,.232,honey);
+    for(let i=0;i<4;i++){
+      const x=s*(.424+(i%2)*.028-i*.018);
+      box(head,x,-.248-i*.096,.227+i*.042,.157,.13,.162,i%2?0xfbbb33:hair);
+      box(head,x-s*.04,-.23-i*.096,.306+i*.042,.068,.068,.035,strand);
+    }
+    box(head,s*.378,-.584,.382,.14,.069,.135,wine);
+    for(const k of [-1,1])box(head,s*.38+k*.066,-.58,.451,.078,.092,.055,rose);
+    box(head,s*.378,-.666,.394,.108,.1,.11,hair);
+    // Blue irises with dark lashes, a tiny sky-blue edge and reflected light.
+    const x=.174*s;
+    box(head,x,-.012,.329,.184,.136,.035,0xfffaff);
+    box(head,x,-.012,.351,.124,.144,.018,0x075cf1,true);
+    box(head,x,-.048,.362,.118,.058,.008,0x33bdff,true);
+    box(head,x,.009,.366,.066,.078,.007,0x10204c,true);
+    box(head,x,.06,.372,.149,.021,.009,coal);
+    box(head,x-.027,.028,.377,.041,.043,.009,0xffffff,true);
+    box(head,s*.264,-.169,.336,.119,.049,.022,0xff8588);
+    // Dark stepped frames with open lenses so the eye colors stay clear.
+    for(const k of [-1,1]){
+      box(head,x,-.011+.115*k,.409,.238,.031,.044,frame);
+      box(head,x+.137*k,-.009,.409,.032,.181,.043,frame);
+      for(const l of [-1,1])box(head,x+.119*k,-.011+.096*l,.409,.037,.039,.044,frame);
+    }
+    box(head,s*.363,.041,.403,.106,.044,.047,frame);
+    box(head,s*.465,.04,.122,.026,.038,.564,frame);
+    box(head,s*.423,.04,.403,.045,.038,.04,gold);
+    box(head,s*.062,-.186,.337,.03,.03,.02,0xa03646);
+  }
+  box(head,0,.014,.411,.076,.032,.046,frame);
+  box(head,0,-.208,.337,.106,.029,.026,0xaa3549);
+  cap(box,head,.353,1.136);
   let phase=0,last;
   function tick(t,speed=0){
     const f=Math.max(0,Math.min(1,speed));
@@ -99,7 +134,7 @@ export function hero(T,box){
     const swing=Math.sin(phase)*f, idle=Math.sin(t*2.6);
     body.position.y=.014*idle*(1-f)+.055*Math.abs(swing);
     body.rotation.z=.04*swing;
-    head.rotation.x=-.209+.023*idle+.065*f;
+    head.rotation.x=-.164+.02*idle+.03*f;
     head.rotation.y=.075*Math.sin(t*1.44)*(1-f);
     tail.rotation.x=-.56+.69*f+.122*Math.sin(t*5+phase);
     tail.rotation.y=.34+.25*Math.sin(t*3+phase*.5);

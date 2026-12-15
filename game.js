@@ -1,5 +1,5 @@
 import * as T from './three.js';
-import {hero,snowman} from './hero.js';
+import {hero,snowman} from './hero.js?v=4';
 import {flower,bouquet} from './bouquet.js';
 import {village} from './village.js';
 const $=s=>document.querySelector(s), canvas=$('#world'), hud=$('#hud');
@@ -122,15 +122,15 @@ for(let i=0;i<7;i++){
  for(let j=0;j<9;j++)box(solid,-34+i*11,j*2,z,21-2.1*j,3,16-j,j>=6?ice:0x667ab4);
 }
 batch(solid);
-const player=hero(T,box),boy=player.root;
-world.add(boy);
+const player=hero(T,box),walker=player.root;
+world.add(walker);
 const shade=pool(0,5,2.12,1.38,0x202754,.76,.057);
-const friend=snowman(T,box);batch(friend);world.add(friend);friend.position.set(1.67,0,2.5);friend.rotation.y=-.5;
-pool(1.67,2.5,2.6,1.75);
-obstacles.push({x:1.67,z:2.5,r:.5});
+const friend=snowman(T,box);batch(friend);world.add(friend);friend.position.set(1.34,0,1.85);friend.rotation.y=-.5;
+pool(1.34,1.85,2.6,1.75);
+obstacles.push({x:1.34,z:1.85,r:.5});
 const palette=['#ff4263','#ff95c4','#fff8ed','#ffbf2f','#c189fa'];
 const items=[-1,-9,-15.5,-22.6,-30].map((z,i)=>{
- const x=center(z)+(i===3?1.18:0),g=flower(T,box,i);batch(g);world.add(g);g.position.set(x,0,z);
+ const x=center(z)+(i===3?1.18:i===0?.43:0),g=flower(T,box,i);batch(g);world.add(g);g.position.set(x,0,z);
  const aura=glow(g,0,1.2,-.3,3.1,0xffde78);
  const shine=new T.Group();g.add(shine);
  for(let k=0;k<4;k++){
@@ -145,12 +145,12 @@ const items=[-1,-9,-15.5,-22.6,-30].map((z,i)=>{
  return {x,z,i,g,shine,aura,badge,patch:pool(x,z,3.2,2.7,0xffef8d,.7)};
 });
 const flakes=new T.InstancedMesh(cube,new T.MeshBasicMaterial({color:0xffffff}),780);
-const powder=Array.from({length:flakes.count},()=>[random()*35-17.5,random()*15,random()*29-24,.028+random()*.065]);
+const powder=Array.from({length:flakes.count},()=>[random()*35-17.5,random()*15,random()*26-24,.028+random()*.065]);
 flakes.frustumCulled=false;world.add(flakes);
 const transform=new T.Object3D();
 function snowfall(time){
  powder.forEach(([x,y,z,w],i)=>{
-  transform.position.set(x+Math.sin(time*.8+i)+boy.position.x,(y+15-time*(.5+w*11)%15)%15,z+boy.position.z);
+  transform.position.set(x+Math.sin(time*.8+i)+walker.position.x,(y+15-time*(.5+w*11)%15)%15,z+walker.position.z);
   transform.scale.setScalar(w);transform.rotation.set(time+i,i,i);transform.updateMatrix();flakes.setMatrixAt(i,transform.matrix);
  });flakes.instanceMatrix.needsUpdate=true;
 }
@@ -176,7 +176,7 @@ for(let j=0;j<115;j++){
 const keys=new Set(),stick=$('#stick'),knob=$('#stick i'),dialog=$('dialog');
 const coarse=matchMedia('(pointer:coarse)').matches;
 const vec=point(0,0,0),dest=point(0,0,0),vel=point(0,0,0),pointer=new T.Vector2();
-let drag,destination=false,jumpSpeed=0,count=0,state,started,touchTime,winTime,untying,twist=0,yaw=0,lastToast,travel=0;
+let portrait=1,drag,destination=false,jumpSpeed=0,count=0,state,started,touchTime,winTime,untying,twist=0,yaw=0,lastToast,travel=0;
 const say=$('#say'),hint=$('#hint'),toast=$('#toast');
 hint.textContent=coarse?'Drag to walk or tap a flower':'WASD or arrows to walk   •   Space to jump';
 const cameraShift=new T.Vector3(),look=point(0,0,0);
@@ -194,7 +194,7 @@ function resize(){
 resize();addEventListener('resize',resize);
 const ray=new T.Raycaster(),ground=new T.Plane(point(0,1,0),0);
 const screen=v=>{const p=v.project(cam);return {screenX:(p.x+1)*innerWidth/2,screenY:(1-p.y)*innerHeight/2}};
-window.gameState=()=>({x:boy.position.x,z:boy.position.z,flowers:items.filter(f=>f.g.visible).map(f=>({x:f.x,z:f.z,...screen(point(f.x,1.2,f.z))}))});
+window.gameState=()=>({x:walker.position.x,z:walker.position.z,flowers:items.filter(f=>f.g.visible).map(f=>({x:f.x,z:f.z,...screen(point(f.x,1.2,f.z))}))});
 function aim(x,y){
  const option=window.gameState().flowers.find(o=>Math.hypot(o.screenX-x,o.screenY-y)<Math.max(40,innerHeight*.058));
  if(option)dest.set(option.x,0,option.z);
@@ -205,8 +205,8 @@ function aim(x,y){
  destination=true;started=true;
 }
 function jump(){
- if(state==='play'&&boy.position.y===0){
-   jumpSpeed=6.5;burst(boy.position.x,.05,boy.position.z,7,0xffffff);window.chime?.(0);
+ if(state==='play'&&walker.position.y===0){
+   started=true;jumpSpeed=6.5;burst(walker.position.x,.05,walker.position.z,7,0xffffff);window.chime?.(0);
  }
 }
 $('#jump').onclick=jump;
@@ -254,8 +254,8 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>keys.delete(e.code));
 function reset(){
- release();keys.clear();state='play';started=false;destination=false;count=0;jumpSpeed=0;twist=0;untying=false;
- vel.set(0,0,0);boy.position.set(0,0,5);yaw=.08;
+ release();keys.clear();state='play';portrait=1;started=false;destination=false;count=0;jumpSpeed=0;twist=0;untying=false;
+ vel.set(0,0,0);walker.position.set(0,0,5);yaw=.03;
  look.set(0,0,1.7);hud.hidden=false;$('#won').hidden=$('#again').hidden=toast.hidden=true;
  $('#untie').textContent='Untie the bow';$('#untie').disabled=false;
  bow.visible=true;bow.position.y=-1.124;bow.rotation.z=0;
@@ -278,13 +278,13 @@ function move(dt,time){
  vec.set(down('KeyD','ArrowRight')-down('KeyA','ArrowLeft'),0,down('KeyS','ArrowDown')-down('KeyW','ArrowUp'));
  if(pointer.lengthSq())vec.set(pointer.x,0,pointer.y);
  else if(destination){
-   vec.copy(dest).sub(boy.position);vec.y=0;
+   vec.copy(dest).sub(walker.position);vec.y=0;
    if(vec.length()<.19){destination=false;vec.setScalar(0)}
  }
  if(state!=='play')vec.setScalar(0);
  vec.clampLength(0,1).multiplyScalar(5.6);
  vel.lerp(vec,1-Math.exp(-dt*17));
- const p=boy.position;
+ const p=walker.position;
  p.addScaledVector(vel,dt);
  jumpSpeed-=16*dt;p.y=Math.max(0,p.y+jumpSpeed*dt);
  if(p.y===0)jumpSpeed=0;
@@ -299,7 +299,7 @@ function move(dt,time){
    travel+=vel.length()*dt;
    if(travel>.54&&p.y<.1){travel=0;burst(p.x,.04,p.z,2,0xe8f6ff)}
  }
- boy.rotation.y=yaw;player.tick(time,vel.length()/5.6);
+ walker.rotation.y=yaw;player.tick(time,vel.length()/5.6);
  shade.position.set(p.x,.057,p.z);
  for(const f of items){
   if(!f.g.visible)continue;
@@ -315,7 +315,12 @@ function move(dt,time){
    if(s.age>.76||s.m.position.y<0){world.remove(s.m);sparks.splice(j,1)}
  }
  look.lerp(point(p.x*.86,0,Math.max(-36.2,p.z-3.3)),1-Math.exp(-dt*7));
- cam.position.copy(look).add(cameraShift);cam.lookAt(look);cam.updateMatrixWorld();
+ // The first movement pulls the camera smoothly back into the overhead chase view.
+ portrait=started?Math.max(0,portrait-dt*1.07):1;
+ const mix=portrait*portrait*(3-2*portrait);
+ const portraitDistance=Math.max(5.25,2.48/cam.aspect);
+ cam.position.copy(look).add(cameraShift).lerp(point(0,3.01,5+portraitDistance),mix);
+ cam.lookAt(look.clone().lerp(point(0,innerHeight<690?1.08:1.3,5),mix));cam.updateMatrixWorld();
  const arrow=$('#arrow');
  const nearest=items.filter(f=>f.g.visible).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];
  if(nearest){
@@ -330,8 +335,8 @@ function move(dt,time){
      arrow.onclick=()=>{dest.set(nearest.x,0,nearest.z);destination=true;started=true};
    }
  }else arrow.hidden=true;
- const {screenX,screenY}=screen(point(1.67,2.7,2.5));
- say.style.left=clamp(screenX,98,innerWidth-98)+'px';say.style.top=screenY+'px';
+ const {screenX,screenY}=screen(point(1.34,2.7,1.85));
+ say.style.left=clamp(screenX,85,innerWidth-85)+'px';say.style.top=screenY+'px';
  say.style.opacity=hint.style.opacity=started?0:1;
  if(time-lastToast>1.65)toast.hidden=true;
  if(state==='finish'&&time-winTime>1.2){

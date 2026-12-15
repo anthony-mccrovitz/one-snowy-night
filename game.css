@@ -40,3 +40,8 @@ dialog h2{margin:0;color:#bb3749}
 @media(pointer:fine) and (min-width:741px){#stick:not(.moving),#jump{display:none}}
 @media(max-height:500px){#hint{bottom:var(--bottom)}#stick{width:96px;height:96px}#jump{width:60px;height:60px}#toast{top:var(--top)}#actions{bottom:4%;flex-direction:row}h1{top:4%;font-size:30px}}
 #arrow{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;background:#ffdd71;padding:7px}
+@media(max-height:700px) and (orientation:portrait){
+ #stick{width:92px;height:92px}
+ #jump{width:60px;height:60px;bottom:calc(var(--bottom) + 12px)}
+ #hint{bottom:calc(var(--bottom) + 102px);font-size:13px}
+}
